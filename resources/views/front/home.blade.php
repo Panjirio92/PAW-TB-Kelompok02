@@ -3,7 +3,7 @@
 
 @section('content')
 <section class="hero">
-    <div class="row g-5 align-items-center">
+    <div class="row gx-4 gx-lg-5 gy-5 align-items-center">
         <div class="col-lg-6">
             <h1 class="hero-title">Kirim filenya, kami yang cetak.</h1>
             <p class="hero-lead">Unggah dokumen dari HP, pilih halaman yang mau dicetak, lalu ambil di toko atau tunggu diantar. Tidak perlu antre chat WhatsApp.</p>
