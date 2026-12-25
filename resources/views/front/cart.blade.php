@@ -18,18 +18,18 @@
         <div class="col-lg-8">
             <div class="card">
                 <div class="table-responsive">
-                    <table class="table">
+                    <table class="table cart-table">
                         <thead><tr><th>Pesanan</th><th class="text-end">Harga</th><th style="width:150px">Jumlah</th><th class="text-end">Subtotal</th><th><span class="visually-hidden">Hapus</span></th></tr></thead>
                         <tbody>
                         @foreach ($items as $item)
                             <tr>
-                                <td>
+                                <td class="c-name">
                                     <div class="fw-semibold">{{ $item->name }}</div>
                                     @if ($item->detail)<small class="text-muted d-block">{{ $item->detail }}</small>@endif
                                     @if ($item->file_name)<small class="text-muted d-block">File: {{ $item->file_name }}</small>@endif
                                 </td>
-                                <td class="text-end text-nowrap">{{ rupiah($item->price) }}<small class="text-muted d-block">× {{ $item->billed }}</small></td>
-                                <td>
+                                <td class="c-price text-end text-nowrap">{{ rupiah($item->price) }}<small class="text-muted d-block">× {{ $item->billed }}</small></td>
+                                <td class="c-qty">
                                     @if ($item->editable)
                                         <form method="POST" action="{{ route('cart.update', $item->key) }}">
                                             @csrf @method('PATCH')
@@ -43,8 +43,8 @@
                                         <span class="cell-empty">–</span>
                                     @endif
                                 </td>
-                                <td class="text-end fw-semibold text-nowrap">{{ rupiah($item->subtotal) }}</td>
-                                <td class="text-end">
+                                <td class="c-sub text-end fw-semibold text-nowrap">{{ rupiah($item->subtotal) }}</td>
+                                <td class="c-del text-end">
                                     <form method="POST" action="{{ route('cart.remove', $item->key) }}">
                                         @csrf @method('DELETE')
                                         <button class="btn btn-link text-danger btn-sm p-0" aria-label="Hapus {{ $item->name }}">Hapus</button>

@@ -73,6 +73,7 @@
 
 <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ asset('js/name-field.js') }}"></script>
+<script src="{{ asset('js/table-stack.js') }}"></script>
 <script>
     // Kotak centang yang membuka tombol (konfirmasi sebelum aksi): data-unlocks="<id tombol>"
     document.querySelectorAll('input[type=checkbox][data-unlocks]').forEach(function (box) {

@@ -437,6 +437,49 @@ details > summary { cursor: pointer; }
     .stat-value { font-size: 1.35rem; }
     .table > :not(caption) > * > * { padding: .7rem .75rem; }
 }
+/* Keranjang di HP: tiap barang jadi satu kartu, bukan tabel 5 kolom */
+@media (max-width: 575.98px) {
+    .cart-table thead { display: none; }
+    .cart-table tbody tr { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name del" "price sub" "qty qty"; column-gap: 1rem; padding: .9rem 1rem; border-bottom: 1px solid var(--line-soft); }
+    .cart-table tbody tr:last-child { border-bottom: 0; }
+    .cart-table tbody td { display: block; padding: 0 !important; border: 0; text-align: left !important; }
+    .cart-table .c-name { grid-area: name; }
+    .cart-table .c-del { grid-area: del; text-align: right !important; }
+    .cart-table .c-price { grid-area: price; margin-top: .35rem; color: var(--toner-2); }
+    .cart-table .c-price small { display: inline !important; margin-left: .25rem; }
+    .cart-table .c-sub { grid-area: sub; margin-top: .35rem; text-align: right !important; }
+    .cart-table .c-qty { grid-area: qty; margin-top: .6rem; }
+    .cart-table .c-qty .form-control { max-width: 7rem; }
+    .cart-table .c-qty .cell-empty { display: none; }
+}
+/* Tabel lain di HP (diatur public/js/table-stack.js): tiap baris jadi kartu, judul kolom di kiri */
+@media (max-width: 575.98px) {
+    .table-stack, .table-stack tbody, .table-stack tfoot { display: block; width: 100%; }
+    .table-stack thead { display: none; }
+    .table-stack tr { display: block; padding: .75rem 1rem; border-bottom: 1px solid var(--line-soft); }
+    .table-stack tbody tr:last-child { border-bottom: 0; }
+    .table-stack td { display: block; padding: .2rem 0 !important; border: 0 !important; text-align: right !important; white-space: normal !important; overflow-wrap: anywhere; }
+    .table-stack td .text-nowrap { white-space: normal !important; }
+    .table-stack td::before { content: attr(data-label); float: left; max-width: 45%; margin-right: 1rem; text-align: left; color: var(--toner-2); font-size: .85rem; font-weight: 500; }
+    .table-stack td::after { content: ""; display: table; clear: both; }
+    .table-stack td[data-label=""]::before { content: none; }
+    .table-stack td[data-label=""] .d-flex { justify-content: flex-end; }
+    .table-stack td.ts-span { display: block; text-align: left !important; font-weight: 700; }
+    .table-stack tr.ts-full > * { display: block; padding: 0 !important; border: 0 !important; }
+    .table-stack tr.table-group { background: var(--desk); }
+    .table-stack tr.ts-pair { display: flex; justify-content: space-between; gap: 1rem; }
+    .table-stack tr.ts-pair td { display: block; }
+    .table-stack tr.ts-pair td::before { content: none; }
+    .table-stack td.ts-empty { display: none !important; }
+    .table-stack td:has(.form-control, .form-select)::before { float: none; display: block; max-width: none; margin: 0 0 .3rem; }
+    .table-stack td:has(.form-control, .form-select) { text-align: left !important; }
+    .table-stack .btn { white-space: nowrap; }
+    .table-stack tfoot tr { border-top: 1.5px solid var(--toner); border-bottom: 0; }
+    .table-stack tfoot tr + tr { border-top: 0; }
+    .heatmap { border-spacing: 1px; font-size: .6rem; }
+    .heatmap th { padding: 0; }
+    .heatmap th[scope="row"] { padding-right: .25rem; }
+}
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
 }

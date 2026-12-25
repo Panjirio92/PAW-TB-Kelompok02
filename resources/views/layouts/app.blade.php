@@ -76,6 +76,7 @@
 
     <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('js/name-field.js') }}"></script>
+    <script src="{{ asset('js/table-stack.js') }}"></script>
     @stack('scripts')
 </body>
 </html>
