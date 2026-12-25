@@ -9,10 +9,10 @@ return [
         'address' => env('STORE_ADDRESS', 'Alamat toko (ubah STORE_ADDRESS di .env)'),
         // Koordinat toko: dipakai sebagai titik awal hitung jarak ongkir.
         // Cara mengisi: buka Google Maps → klik kanan lokasi toko → salin angka koordinat.
-        'lat'     => (float) env('STORE_LAT', -6.9733),
-        'lng'     => (float) env('STORE_LNG', 107.6303),
+        'lat'     => (float) env('STORE_LAT', -6.2145277),
+        'lng'     => (float) env('STORE_LNG', 106.8430436),
         // Nomor WA toko (format 62...), dipakai tombol "Hubungi toko"
-        'whatsapp' => env('STORE_WHATSAPP', '6281234567890'),
+        'whatsapp' => env('STORE_WHATSAPP', '6281298851661'),
     ],
 
     'shipping' => [
