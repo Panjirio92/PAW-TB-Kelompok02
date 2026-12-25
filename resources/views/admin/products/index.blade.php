@@ -7,7 +7,7 @@
 <form method="GET" class="card card-body mb-3">
     <div class="row g-2">
         <div class="col-md-4"><input type="text" name="search" value="{{ request('search') }}" class="form-control" placeholder="Cari nama / kode..."></div>
-        <div class="col-6 col-md-2">
+        <div class="col-12 col-md-2">
             <select name="category" class="form-select" onchange="this.form.submit()">
                 <option value="">Semua kategori</option>
                 @foreach ($categories as $category)
@@ -23,9 +23,9 @@
             </select>
         </div>
         <div class="col-6 col-md-2">@include('partials.sort-select', ['options' => ['' => 'Terbaru', 'code_asc' => 'Kode', 'price_asc' => 'Harga ↑', 'price_desc' => 'Harga ↓', 'stock_asc' => 'Stok ↑', 'stock_desc' => 'Stok ↓']])</div>
-        <div class="col-6 col-md-1 d-grid"><button class="btn btn-primary">Cari</button></div>
+        <div class="col-{{ $isOwner ? 6 : 12 }} col-md-1 d-grid"><button class="btn btn-primary">Cari</button></div>
         @if ($isOwner)
-            <div class="col-md-1 d-grid"><a href="{{ route('admin.products.create') }}" class="btn btn-primary" >Tambah</a></div>
+            <div class="col-6 col-md-1 d-grid"><a href="{{ route('admin.products.create') }}" class="btn btn-primary" >Tambah</a></div>
         @endif
     </div>
 </form>

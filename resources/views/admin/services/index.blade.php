@@ -26,7 +26,7 @@
         <div class="col-6 col-md-2">@include('partials.sort-select', ['options' => ['' => 'Terbaru', 'price_asc' => 'Harga ↑', 'price_desc' => 'Harga ↓', 'popular' => 'Terlaris']])</div>
         <div class="col-6 col-md-{{ $isOwner ? 2 : 3 }} d-grid"><button class="btn btn-primary">Cari</button></div>
         @if ($isOwner)
-            <div class="col-6 col-md-1 d-grid"><a href="{{ route('admin.services.create') }}" class="btn btn-primary" >Tambah</a></div>
+            <div class="col-12 col-md-1 d-grid"><a href="{{ route('admin.services.create') }}" class="btn btn-primary" >Tambah</a></div>
         @endif
     </div>
 </form>

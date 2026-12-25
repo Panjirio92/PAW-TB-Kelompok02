@@ -12,7 +12,7 @@
             <label class="form-label" for="search">Cari</label>
             <input type="search" id="search" name="search" value="{{ request('search') }}" class="form-control" placeholder="Nama atau kode, mis. pulpen">
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-12 col-md-3">
             <label class="form-label" for="category">Kategori</label>
             <select name="category" id="category" class="form-select" onchange="this.form.submit()">
                 <option value="">Semua kategori</option>
@@ -25,7 +25,7 @@
             <label class="form-label" for="sort">Urutkan</label>
             @include('partials.sort-select', ['options' => ['' => 'Terbaru', 'price_asc' => 'Termurah', 'price_desc' => 'Termahal', 'name_asc' => 'Nama A–Z']])
         </div>
-        <div class="col-md-2 d-grid">
+        <div class="col-6 col-md-2 d-grid">
             <button class="btn btn-primary">Cari</button>
         </div>
     </div>

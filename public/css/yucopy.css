@@ -465,7 +465,8 @@ details > summary { cursor: pointer; }
     .table-stack td[data-label=""]::before { content: none; }
     .table-stack td[data-label=""] .d-flex { justify-content: flex-end; }
     .table-stack td.ts-span { display: block; text-align: left !important; font-weight: 700; }
-    .table-stack tr.ts-full > * { display: block; padding: 0 !important; border: 0 !important; }
+    .table-stack tr.ts-full > * { display: block; padding: 0 !important; border: 0 !important; text-align: left !important; }
+    .table-stack tr.ts-full > .text-center { text-align: center !important; }
     .table-stack tr.table-group { background: var(--desk); }
     .table-stack tr.ts-pair { display: flex; justify-content: space-between; gap: 1rem; }
     .table-stack tr.ts-pair td { display: block; }
@@ -476,6 +477,7 @@ details > summary { cursor: pointer; }
     .table-stack .btn { white-space: nowrap; }
     .table-stack tfoot tr { border-top: 1.5px solid var(--toner); border-bottom: 0; }
     .table-stack tfoot tr + tr { border-top: 0; }
+    .form-select { padding-left: .65rem; padding-right: 1.9rem; background-position: right .55rem center; }
     .heatmap { border-spacing: 1px; font-size: .6rem; }
     .heatmap th { padding: 0; }
     .heatmap th[scope="row"] { padding-right: .25rem; }

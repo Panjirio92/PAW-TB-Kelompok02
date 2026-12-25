@@ -20,7 +20,7 @@
                 <option value="delivery" @selected(request('method') === 'delivery')>Antar Kurir</option>
             </select>
         </div>
-        <div class="col-6 col-md-2">
+        <div class="col-12 col-md-2">
             <select name="payment" class="form-select" onchange="this.form.submit()" aria-label="Status pembayaran">
                 <option value="">Semua pembayaran</option>
                 @foreach (\App\Models\Order::PAYMENT_STATUSES as $value => $label)
@@ -30,7 +30,7 @@
         </div>
         <div class="col-6 col-md-2"><input type="date" name="date" value="{{ request('date') }}" class="form-control" onchange="this.form.submit()"></div>
         <div class="col-6 col-md-2">@include('partials.sort-select', ['options' => ['' => 'Terbaru', 'oldest' => 'Terlama', 'total_desc' => 'Total terbesar', 'total_asc' => 'Total terkecil']])</div>
-        <div class="col-md-1 d-grid"><button class="btn btn-primary">Cari</button></div>
+        <div class="col-12 col-md-1 d-grid"><button class="btn btn-primary">Cari</button></div>
     </div>
     @if (request()->hasAny(['search', 'status', 'method', 'payment', 'date', 'sort']))
         <a href="{{ route('admin.orders.index') }}" class="small mt-2">Reset filter</a>

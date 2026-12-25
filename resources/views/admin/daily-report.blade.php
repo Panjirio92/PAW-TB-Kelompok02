@@ -12,7 +12,7 @@
     @unless ($date->isToday())
         <a href="{{ route('admin.daily-report') }}" class="btn btn-light">Hari ini</a>
     @endunless
-    <button type="button" class="btn btn-primary ms-auto" onclick="window.print()">Cetak laporan</button>
+    <button type="button" class="btn btn-primary ms-sm-auto flex-grow-1 flex-sm-grow-0" onclick="window.print()">Cetak laporan</button>
 </form>
 
 <p class="page-lead mb-3">
@@ -132,7 +132,7 @@
                         <span class="num fw-semibold">{{ rupiah($row['total']) }}</span>
                     </div>
                 @empty
-                    <p class="text-muted mb-0">Belum ada.</p>
+                    <p class="text-muted text-center py-3 mb-0">Belum ada uang yang diterima staf pada tanggal ini.</p>
                 @endforelse
             </div>
         </div>
