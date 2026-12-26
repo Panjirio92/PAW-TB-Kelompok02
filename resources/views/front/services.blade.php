@@ -10,7 +10,7 @@
     <select name="type" id="type" class="form-select w-auto" onchange="this.form.submit()">
         <option value="">Semua jenis</option>
         @foreach (\App\Models\PrintService::TYPES as $value => $label)
-            <option value="{{ $value }}" @selected(request('type') === $value)>{{ $label }}</option>
+            <option value="{{ $value }}" @selected(request('type') === $value)>{{ \Illuminate\Support\Str::before($label, ' (') }}</option>
         @endforeach
     </select>
     <label class="visually-hidden" for="sort">Urutkan</label>
