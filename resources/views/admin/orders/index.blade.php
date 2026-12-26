@@ -4,7 +4,7 @@
 @section('content')
 <form method="GET" class="card card-body mb-3">
     <div class="row g-2">
-        <div class="col-md-3"><input type="search" name="search" value="{{ request('search') }}" class="form-control" placeholder="Invoice, nama, atau no. referensi" aria-label="Cari pesanan"></div>
+        <div class="col-md-3"><input type="search" name="search" value="{{ request('search') }}" class="form-control" placeholder="Invoice, nama, atau referensi" aria-label="Cari pesanan"></div>
         <div class="col-6 col-md-2">
             <select name="status" class="form-select" onchange="this.form.submit()">
                 <option value="">Semua status</option>

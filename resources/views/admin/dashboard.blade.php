@@ -4,9 +4,9 @@
 @section('content')
 @php($pendingProofs = \App\Models\Payment::where('status', 'menunggu')->count())
 @if ($pendingProofs)
-    <div class="alert alert-warning d-flex justify-content-between align-items-center">
+    <div class="alert alert-warning d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-2">
         <span><strong>{{ $pendingProofs }} bukti bayar</strong> menunggu dicek. Pesanan wajib-bayar-dulu belum bisa diproses sebelum pembayarannya diterima.</span>
-        <a href="{{ route('admin.orders.index', ['payment' => 'menunggu_verifikasi']) }}" class="btn btn-sm btn-light">Cek sekarang</a>
+        <a href="{{ route('admin.orders.index', ['payment' => 'menunggu_verifikasi']) }}" class="btn btn-sm btn-light text-nowrap">Cek sekarang</a>
     </div>
 @endif
 

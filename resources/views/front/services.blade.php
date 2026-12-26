@@ -5,7 +5,7 @@
 <h1 class="page-title">Cetak, fotokopi &amp; scan</h1>
 <p class="page-lead">Harga dihitung per lembar kertas. Makin banyak lembar, harga per lembarnya turun sendiri.</p>
 
-<form method="GET" class="d-flex flex-wrap gap-2 mb-4" role="search">
+<form method="GET" class="d-flex flex-wrap gap-2 mb-4 filter-pair" role="search">
     <label class="visually-hidden" for="type">Jenis layanan</label>
     <select name="type" id="type" class="form-select w-auto" onchange="this.form.submit()">
         <option value="">Semua jenis</option>

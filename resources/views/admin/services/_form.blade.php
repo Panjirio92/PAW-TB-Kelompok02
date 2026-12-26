@@ -26,7 +26,7 @@
     </div>
     <div class="col-md-6" id="duplexBox">
         <label class="form-label" for="duplex_price_per_unit">Harga per lembar bolak-balik (Rp)</label>
-        <input type="number" name="duplex_price_per_unit" id="duplex_price_per_unit" min="0" step="50" value="{{ old('duplex_price_per_unit', isset($service) && $service->duplex_price_per_unit !== null ? (int) $service->duplex_price_per_unit : '') }}" class="form-control @error('duplex_price_per_unit') is-invalid @enderror" placeholder="Kosongkan jika tidak melayani bolak-balik">
+        <input type="number" name="duplex_price_per_unit" id="duplex_price_per_unit" min="0" step="50" value="{{ old('duplex_price_per_unit', isset($service) && $service->duplex_price_per_unit !== null ? (int) $service->duplex_price_per_unit : '') }}" class="form-control @error('duplex_price_per_unit') is-invalid @enderror" placeholder="Kosongkan jika tidak ada bolak-balik">
         @error('duplex_price_per_unit') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
 </div>
@@ -36,18 +36,23 @@
     <label class="form-label mb-1">Harga grosir <span class="text-muted fw-normal small">(opsional — berlaku jika jumlah lembar/unit ≥ minimal)</span></label>
     @error('tiers') <div class="text-danger small">{{ $message }}</div> @enderror
     @php($tiers = old('tiers', isset($service) ? $service->priceTiers->map(fn ($t) => ['min_qty' => $t->min_qty, 'price_per_unit' => (int) $t->price_per_unit, 'duplex_price_per_unit' => $t->duplex_price_per_unit !== null ? (int) $t->duplex_price_per_unit : ''])->all() : []))
+    <div class="row g-2 mb-1 small text-muted">
+        <div class="col-4">Minimal jumlah</div>
+        <div class="col-4">Harga/lembar</div>
+        <div class="col-4 tier-duplex">Bolak-balik</div>
+    </div>
     @for ($i = 0; $i < 3; $i++)
         <div class="row g-2 mb-2">
             <div class="col-4">
-                <input type="number" name="tiers[{{ $i }}][min_qty]" min="2" value="{{ $tiers[$i]['min_qty'] ?? '' }}" class="form-control form-control-sm @error("tiers.$i.min_qty") is-invalid @enderror" placeholder="Min. jumlah, mis. 100">
+                <input type="number" name="tiers[{{ $i }}][min_qty]" min="2" value="{{ $tiers[$i]['min_qty'] ?? '' }}" class="form-control form-control-sm @error("tiers.$i.min_qty") is-invalid @enderror" placeholder="100">
                 @error("tiers.$i.min_qty") <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
             <div class="col-4">
-                <input type="number" name="tiers[{{ $i }}][price_per_unit]" min="0" step="50" value="{{ $tiers[$i]['price_per_unit'] ?? '' }}" class="form-control form-control-sm @error("tiers.$i.price_per_unit") is-invalid @enderror" placeholder="Harga/lembar">
+                <input type="number" name="tiers[{{ $i }}][price_per_unit]" min="0" step="50" value="{{ $tiers[$i]['price_per_unit'] ?? '' }}" class="form-control form-control-sm @error("tiers.$i.price_per_unit") is-invalid @enderror" placeholder="Rp">
                 @error("tiers.$i.price_per_unit") <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
             <div class="col-4 tier-duplex">
-                <input type="number" name="tiers[{{ $i }}][duplex_price_per_unit]" min="0" step="50" value="{{ $tiers[$i]['duplex_price_per_unit'] ?? '' }}" class="form-control form-control-sm" placeholder="Harga bolak-balik">
+                <input type="number" name="tiers[{{ $i }}][duplex_price_per_unit]" min="0" step="50" value="{{ $tiers[$i]['duplex_price_per_unit'] ?? '' }}" class="form-control form-control-sm" placeholder="Rp">
             </div>
         </div>
     @endfor

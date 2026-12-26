@@ -27,8 +27,8 @@
         </div>
         <div class="col-md-2 d-grid"><button class="btn btn-primary">Tampilkan</button></div>
         <div class="col-md-4 d-flex gap-2 justify-content-md-end">
-            <a href="{{ route('admin.reports.csv', request()->query()) }}" class="btn btn-light text-nowrap">Unduh CSV</a>
-            <a href="{{ route('admin.reports.pdf', request()->query()) }}" class="btn btn-light text-nowrap">Unduh PDF</a>
+            <a href="{{ route('admin.reports.csv', request()->query()) }}" class="btn btn-light text-nowrap flex-fill flex-md-grow-0">Unduh CSV</a>
+            <a href="{{ route('admin.reports.pdf', request()->query()) }}" class="btn btn-light text-nowrap flex-fill flex-md-grow-0">Unduh PDF</a>
         </div>
     </div>
 </form>

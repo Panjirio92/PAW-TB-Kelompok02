@@ -452,6 +452,12 @@ details > summary { cursor: pointer; }
     .cart-table .c-qty .form-control { max-width: 7rem; }
     .cart-table .c-qty .cell-empty { display: none; }
 }
+/* HP kecil (lebar 360): tulisan pilihan sedikit dikecilkan supaya tidak terpotong.
+   Hanya di bawah 370px, jadi iPhone (375px ke atas) tidak ikut zoom saat kotak diketuk. */
+@media (max-width: 370px) {
+    .form-select, .form-control { font-size: .9rem; }
+    select.form-select { padding-right: 1.7rem; background-position: right .45rem center; }
+}
 /* Tabel lain di HP (diatur public/js/table-stack.js): tiap baris jadi kartu, judul kolom di kiri */
 @media (max-width: 575.98px) {
     .table-stack, .table-stack tbody, .table-stack tfoot { display: block; width: 100%; }
@@ -478,6 +484,11 @@ details > summary { cursor: pointer; }
     .table-stack tfoot tr { border-top: 1.5px solid var(--toner); border-bottom: 0; }
     .table-stack tfoot tr + tr { border-top: 0; }
     .form-select { padding-left: .65rem; padding-right: 1.9rem; background-position: right .55rem center; }
+    .filter-pair > :not(.visually-hidden) { flex: 1 1 0; min-width: 0; width: auto !important; }
+    .filter-pair .form-select { width: 100% !important; }
+    .order-actions { width: 100%; }
+    .order-actions > * { flex: 1 1 auto; white-space: nowrap; }
+    .order-actions > :last-child { flex-basis: 100%; }
     .heatmap { border-spacing: 1px; font-size: .6rem; }
     .heatmap th { padding: 0; }
     .heatmap th[scope="row"] { padding-right: .25rem; }

@@ -3,14 +3,14 @@
 
 @section('content')
 <form method="GET" class="d-flex flex-wrap align-items-end gap-2 mb-3 no-print">
-    <div>
+    <div class="flex-grow-1 flex-sm-grow-0">
         <label class="form-label" for="date">Tanggal</label>
         <input type="date" name="date" id="date" value="{{ $date->toDateString() }}" max="{{ today()->toDateString() }}" class="form-control @error('date') is-invalid @enderror" onchange="this.form.submit()">
         @error('date') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
-    <a href="{{ route('admin.daily-report', ['date' => $date->copy()->subDay()->toDateString()]) }}" class="btn btn-light">Hari sebelumnya</a>
+    <a href="{{ route('admin.daily-report', ['date' => $date->copy()->subDay()->toDateString()]) }}" class="btn btn-light flex-grow-1 flex-sm-grow-0">Hari sebelumnya</a>
     @unless ($date->isToday())
-        <a href="{{ route('admin.daily-report') }}" class="btn btn-light">Hari ini</a>
+        <a href="{{ route('admin.daily-report') }}" class="btn btn-light flex-grow-1 flex-sm-grow-0">Hari ini</a>
     @endunless
     <button type="button" class="btn btn-primary ms-sm-auto flex-grow-1 flex-sm-grow-0" onclick="window.print()">Cetak laporan</button>
 </form>

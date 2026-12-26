@@ -8,7 +8,7 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <a href="{{ route('admin.orders.index') }}" class="small">Kembali ke daftar pesanan</a>
-    <div class="d-flex gap-2">
+    <div class="d-flex flex-wrap gap-2 order-actions">
         <a href="{{ route('admin.orders.receipt', ['order' => $order, 'print' => 1]) }}" target="_blank" rel="noopener" class="btn btn-light btn-sm">Cetak struk 80 mm</a>
         <a href="{{ route('admin.orders.receipt', ['order' => $order, 'w' => 58, 'print' => 1]) }}" target="_blank" rel="noopener" class="btn btn-light btn-sm">58 mm</a>
         @if ($waLink)
